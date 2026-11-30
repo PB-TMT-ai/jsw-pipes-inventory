@@ -10,4 +10,4 @@ class _P(HTMLParser):
     def handle_data(s,d):
         if s.cell is not None: s.cell+=d
 _p=_P(); _p.feed(open('/home/user/jsw-pipes-inventory/reports/Order-Status-Mail-2026-11-30.html').read())
-HDR=_p.rows[1]; rows=[(r[0],r[1:]) for r in _p.rows[2:]]
+HDR=_p.rows[1]; rows=[(r[0],r[1:]) for r in _p.rows[2:9]]
