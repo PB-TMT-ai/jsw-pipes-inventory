@@ -256,7 +256,7 @@ if a.table_only:
         'From coil at plant = unslit and slit coil of a usable thickness at that plant. Needs new coil = the rest'
         + (' (includes ' + ', '.join(f'{short_name(r)} {mt(s["extra"][r["plantId"]]["ncUnknownThk"], 1)}' for r in rows if s['extra'][r['plantId']]['ncUnknownThk'] > 0.0005)
            + ' MT on item codes not in the SKU master)' if any(x['ncUnknownThk'] > 0.0005 for x in s['extra'].values()) else '') + '. Rounded, so a row can be off by 1.',
-        'FTL = full 25 MT trucks loadable today from finished stock against open orders, one distributor per truck (24 MT or more counts as full).',
+        'FTL = full 25 MT trucks loadable today against non-confirmed orders only, from finished stock left after confirmed orders, one distributor per truck (24 MT or more counts as full).',
         f'BE Initial = the plant\'s initial best estimate for {month_label}. Gap to BE = BE − Invoiced MTD (0 once BE is met).',
         'Days of inventory = physical inventory ÷ average daily invoicing over the last 30 days (green 7–44, amber 45–60, red under 7 or over 60). '
         'Ageing = days since production, oldest stock assumed shipped first; 90+ in red.',

@@ -60,11 +60,11 @@ for pid, x in s['extra'].items():
         rest = sum(l['mt'] for l in d['lines'] if l['truck'] is None)
         if rest > 0.0005: leftover.append(f'{plant_name[pid]} – {d["name"]} {rest:.1f} MT')
     trucks_all += n
-put(['All plants', f'{trucks_all} trucks', '', '', '', '', '', '', '', round(grand, 3)], ALL, bold)
+put(['All plants', f'{trucks_all} truck' + ('s' if trucks_all != 1 else ''), '', '', '', '', '', '', '', round(grand, 3)], ALL, bold)
 
 r = ws.max_row + 2
-notes = ['Stock of a size goes to that size\'s open order lines Confirmed first, then Non-confirmed, oldest order date first; '
-         'a truck is filled in that order up to 25 MT, a line split across two trucks where it crosses 25 MT.',
+notes = ['Non-confirmed orders only. Confirmed orders take their stock first; the rest of a size goes to its Non-confirmed lines, '
+         'oldest order date first. A truck is filled in that order up to 25 MT, a line split across two trucks where it crosses 25 MT.',
          'Size = section + size + thickness from the SKU master; the ERP code and length are not split.']
 if leftover:
     notes.append('Left over after these full trucks (stock-backed, not a full truck): ' + '; '.join(leftover) + '.')

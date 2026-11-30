@@ -66,11 +66,17 @@ Opening · Days of inventory · Ageing 0–30 / 31–60 / 61–90 / 90+. **BE is
 Excel). Under the table: the data cut-off line (P10) and the notes (definitions, P4, P9, near-full trucks ≥ 15 MT).
 Built by `scripts/plant-order-inventory-mail.py --table-only`.
 
+## FTL counts Non-confirmed only (user, 30 Nov 2026: "i want ftl column to reflect only non-confirmed orders")
+
+| # | Rule | Real example (data to 29 Nov, orders to 30 Nov 2026) |
+|---|---|---|
+| P19n | Amends P19. Stock is still allocated **Confirmed first, then Non-confirmed** (Confirmed keeps its claim on the floor), but **only the Non-confirmed allocation loads FTL trucks**. Truck rule unchanged: floor(L ÷ 25), +1 when the remainder is 24 MT or more. So a plant's Σ loaded Non-confirmed = its **From stock** (M3). | All plants **1** truck (was 5): Lepakshi SST STEEL CORPORATION 24.2 MT. Nearest misses: Lepakshi PROVACK 23.0, Nippon ARIHANT 21.0. Nippon loaded 59.00 = From stock 59.00. |
+
 ## FTL truck SKU sheet (user, 30 Nov 2026: "give sheet for skus in ftl")
 
 | # | Rule | Real example (data to 29 Nov, orders to 30 Nov 2026) |
 |---|---|---|
-| P20 | Workbook `FTL-Truck-SKUs-<date>.xlsx`, one row per **truck × SKU (size key, P11) × order no. × order type**, a **Truck total** row under each truck, an **All plants** row. Only distributors with at least one FTL truck (P19). Each distributor's stock-backed lines, **in P19's allocation order** (Confirmed first, then Non-confirmed, oldest order date first, ties by distributor code), fill truck 1 to 25 MT, then truck 2, …; a line that crosses 25 MT is split at the boundary. A distributor's last truck may carry 24–25 MT (P19's 24 MT = full). Lines beyond the distributor's full trucks are **left over** and named per distributor in a note, not listed. Truck count and Σ truck MT equal the mail's FTL column and P19's `min(load, trucks × 25)`. Trucks are numbered per plant (`Nippon-1`, `Nippon-2`). | 5 trucks, 124.2 MT. Lepakshi-2 = SST STEEL CORPORATION 24.2 MT, all Non-confirmed. Left over: Nippon SHIVAM PRIME 16.1 MT. |
+| P20 | Workbook `FTL-Truck-SKUs-<date>.xlsx`, one row per **truck × SKU (size key, P11) × order no. × order type**, a **Truck total** row under each truck, an **All plants** row. Only distributors with at least one FTL truck (P19). Each distributor's stock-backed lines, **in P19's allocation order** (Confirmed first, then Non-confirmed, oldest order date first, ties by distributor code), fill truck 1 to 25 MT, then truck 2, …; a line that crosses 25 MT is split at the boundary. A distributor's last truck may carry 24–25 MT (P19's 24 MT = full). Lines beyond the distributor's full trucks are **left over** and named per distributor in a note, not listed. Truck count and Σ truck MT equal the mail's FTL column and P19's `min(load, trucks × 25)`. Trucks are numbered per plant (`Nippon-1`, `Nippon-2`). | Under P19n: 1 truck, Lepakshi-1 = SST STEEL CORPORATION 24.2 MT, order type Non-confirmed only. |
 
 ## Order status mail (user, 30 Nov 2026) — replaces the 6 Nov one-table layout
 Built by `scripts/plant-order-inventory.mjs --be <plant>=<MT>,…` then `scripts/plant-order-inventory-mail.py --table-only --to "<names>"`.
@@ -83,7 +89,7 @@ Rows: Nippon, Lepakshi, **South**, NPMD, Tapi, **West**, **All plants**. Column 
 | M3 | **From stock** | Σ over the plant's SKUs with Non-confirmed of **max(0, Available)** (P14, P18) — a size over-confirmed serves nothing. | Nippon 59 (Available P14 sums to 57: one SKU at −2) |
 | M4 | **From coil at plant** | WIP for Non-confirmed (P15r) | Nippon 61 |
 | M5 | **Needs new coil** | Coil not available (P16r) **+ Non-confirmed on codes not in the SKU master** (no thickness, so no coil can be matched). M3 + M4 + M5 = Non-confirmed exactly. | Nippon 24 + 2 = 26; 59 + 61 + 26 = 146 |
-| M6 | Dispatch · FTL (25 MT trucks) | P19 | All plants 5 |
+| M6 | Dispatch · FTL (25 MT trucks) | P19 as amended by **P19n** (Non-confirmed only) | All plants 1 |
 | M7 | **BE Initial** | Typed per plant by the user (`--be`), not read from the database (per-distributor estimates for Nov-2026 hold one 0 MT row). | 1,000 each, user 30 Nov 2026 |
 | M8 | **Invoiced MTD** | `buildPlantMtdSummary` `invoicedMtd`: invoice entries of the as-of month up to the as-of date, by the entry's plant. Plants + Unattributed tie to the company total. | Tapi 753; All plants 1,730 |
 | M9 | **% of BE** = Invoiced MTD ÷ BE Initial, whole %. **Gap to BE** = max(0, BE Initial − Invoiced MTD). | Nippon 48%, gap 519 |

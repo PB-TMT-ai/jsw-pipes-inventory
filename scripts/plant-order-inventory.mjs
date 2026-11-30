@@ -255,6 +255,7 @@ for (const p of ordered) {
     const take = Math.min(l.qty, stock[l.key] || 0)
     if (take <= 0) return
     stock[l.key] -= take
+    if (l.tier === 0) return     // P19n (user, 30 Nov 2026): Confirmed claims its stock first but loads no FTL truck
     const d = (load[l.dist] = load[l.dist] || { name: l.name, mt: 0, lines: [] }); d.mt += take
     d.lines.push({ key: l.key, tier: l.tier, date: l.date, orderId: l.orderId, mt: take })
   })
