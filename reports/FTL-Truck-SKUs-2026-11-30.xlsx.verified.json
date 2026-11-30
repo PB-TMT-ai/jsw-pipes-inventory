@@ -1,0 +1,8 @@
+{
+ "file": "reports/FTL-Truck-SKUs-2026-11-30.xlsx",
+ "sha256": "e06e6ee063cae3945af0e40429b06f524c40c5d43ee8313b18e2c0aca332ff46",
+ "verdict": "PASS",
+ "by": "data-verifier",
+ "summary": "1 truck Lepakshi-1 SST 24.225 MT, 7 Non-confirmed lines match P19n allocation (order, size, date, MT within 0.001); totals tie to mail FTL 1; 0 discrepancies",
+ "at": "2026-11-30T11:47:44+00:00"
+}

@@ -76,7 +76,7 @@ Built by `scripts/plant-order-inventory-mail.py --table-only`.
 
 | # | Rule | Real example (data to 29 Nov, orders to 30 Nov 2026) |
 |---|---|---|
-| P20 | Workbook `FTL-Truck-SKUs-<date>.xlsx`, one row per **truck × SKU (size key, P11) × order no. × order type**, a **Truck total** row under each truck, an **All plants** row. Only distributors with at least one FTL truck (P19). Each distributor's stock-backed lines, **in P19's allocation order** (Confirmed first, then Non-confirmed, oldest order date first, ties by distributor code), fill truck 1 to 25 MT, then truck 2, …; a line that crosses 25 MT is split at the boundary. A distributor's last truck may carry 24–25 MT (P19's 24 MT = full). Lines beyond the distributor's full trucks are **left over** and named per distributor in a note, not listed. Truck count and Σ truck MT equal the mail's FTL column and P19's `min(load, trucks × 25)`. Trucks are numbered per plant (`Nippon-1`, `Nippon-2`). | Under P19n: 1 truck, Lepakshi-1 = SST STEEL CORPORATION 24.2 MT, order type Non-confirmed only. |
+| P20 | Workbook `FTL-Truck-SKUs-<date>.xlsx`, one row per **truck × SKU (size key, P11) × order no. × order type**, a **Truck total** row under each truck, an **All plants** row. Only distributors with at least one FTL truck (**P19n**). Each distributor's loaded **Non-confirmed** lines, in allocation order (oldest order date first, ties by distributor code; Confirmed takes its stock first but is not loaded), fill truck 1 to 25 MT, then truck 2, …; a line that crosses 25 MT is split at the boundary. A distributor's last truck may carry 24–25 MT (P19's 24 MT = full). Lines beyond the distributor's full trucks are **left over** and named per distributor in a note, not listed. Truck count and Σ truck MT equal the mail's FTL column and P19's `min(load, trucks × 25)`. Trucks are numbered per plant (`Nippon-1`, `Nippon-2`). | Under P19n: 1 truck, Lepakshi-1 = SST STEEL CORPORATION 24.2 MT, order type Non-confirmed only. |
 
 ## Order status mail (user, 30 Nov 2026) — replaces the 6 Nov one-table layout
 Built by `scripts/plant-order-inventory.mjs --be <plant>=<MT>,…` then `scripts/plant-order-inventory-mail.py --table-only --to "<names>"`.
@@ -93,7 +93,7 @@ Rows: Nippon, Lepakshi, **South**, NPMD, Tapi, **West**, **All plants**. Column 
 | M7 | **BE Initial** | Typed per plant by the user (`--be`), not read from the database (per-distributor estimates for Nov-2026 hold one 0 MT row). | 1,000 each, user 30 Nov 2026 |
 | M8 | **Invoiced MTD** | `buildPlantMtdSummary` `invoicedMtd`: invoice entries of the as-of month up to the as-of date, by the entry's plant. Plants + Unattributed tie to the company total. | Tapi 753; All plants 1,730 |
 | M9 | **% of BE** = Invoiced MTD ÷ BE Initial, whole %. **Gap to BE** = max(0, BE Initial − Invoiced MTD). | Nippon 48%, gap 519 |
-| M10 | Days of inventory, Ageing | P7, P8. Colour (user's sample, 30 Nov): green 7–44, amber 45–60, red under 7 or over 60; 90+ red when ≥ 0.5. | NPMD 91 red; Nippon 45 amber |
+| M10 | Days of inventory, Ageing | P7, P8. Colour (user's sample, 30 Nov), applied to the **whole-day figure as printed**: green 7–44, amber 45–60, red under 7 or over 60; 90+ red when ≥ 0.5. | NPMD 91 red; Nippon 45 amber |
 | M11 | **South / West** rows | Plain sums of their plants (by plant master `serves`); days of inventory re-derived as Σ inventory ÷ (Σ 30-day sales ÷ 30). | South 1,167 MT, 46 days |
 
 ## Display
