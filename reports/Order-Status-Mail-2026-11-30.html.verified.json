@@ -1,0 +1,8 @@
+{
+ "file": "reports/Order-Status-Mail-2026-11-30.html",
+ "sha256": "9f4f70c6686d339aad6220e4e287546efa1c50aa47505c1525a405d90dbde9a1",
+ "verdict": "PASS",
+ "by": "data-verifier",
+ "summary": "All 119 cells (7 rows x 17 cols) recomputed from live DB (txid 10837, no rows after 07:07 UTC 30 Nov); 0 discrepancies; FTL robust to tie-break order",
+ "at": "2026-11-30T11:34:33+00:00"
+}
