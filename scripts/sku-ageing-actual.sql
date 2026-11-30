@@ -141,7 +141,7 @@ agg as (
          coalesce(sum(f.smt) filter (where f.age between 31 and 60),0) as b31,
          coalesce(sum(f.smt) filter (where f.age between 61 and 90),0) as b61,
          coalesce(sum(f.smt) filter (where f.age > 90),0) as b90,
-         max(f.age) filter (where f.smt > 0) as oldest,
+         max(f.age) filter (where f.smt > 0.0005) as oldest   -- filled, not float noise,
          sum(f.smt*f.age)/nullif(sum(f.smt),0) as wavg,
          max(f.dt) as last_prod
   from actual a left join filled f on f.label = a.label and f.plant = a.plant
@@ -154,7 +154,7 @@ select 'R|'||plant||'|'||label||'|'||qty||'|'||reserve||'|'||round(produced,3)||
 from agg
 union all
 select 'L|'||plant||'|'||label||'|'||dt||'|'||age||'|'||round(mt,3)||'|'||round(smt,3)
-from filled where smt > 0
+from filled where smt > 0.0005
 union all
 select 'N|'||plant||'|'||size_part||'|'||thk||'|'||round(mt,3)
 from book where plant in (select plant from book_plants) and mt < -0.0005
