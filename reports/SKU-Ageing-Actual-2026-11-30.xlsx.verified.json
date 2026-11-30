@@ -1,0 +1,8 @@
+{
+ "file": "/home/user/jsw-pipes-inventory/reports/SKU-Ageing-Actual-2026-11-30.xlsx",
+ "sha256": "d34dc79f8d77b4cef85dca0e363a1b3c99331967b32f0bc204921f2f19fe951d",
+ "verdict": "PASS",
+ "by": "data-verifier",
+ "summary": "PASS (rebuild 10:12 UTC): all 1,413 plant-tab cells, 24 Below-zero rows, 188 FIFO layers, Summary and totals match live DB recomputation; data unchanged since build (hash-checked 10:12 UTC)",
+ "at": "2026-11-30T10:13:55+00:00"
+}

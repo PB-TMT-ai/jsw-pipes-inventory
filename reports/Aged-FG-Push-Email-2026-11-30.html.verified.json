@@ -1,0 +1,8 @@
+{
+ "file": "/home/user/jsw-pipes-inventory/reports/Aged-FG-Push-Email-2026-11-30.html",
+ "sha256": "55f201cc7510f3f5d88e42440eb96ffe436f020668bfa045ebcdd36fc7e201d8",
+ "verdict": "PASS",
+ "by": "data-verifier",
+ "summary": "PASS (rebuild 10:12 UTC): sections 1-2, all 57 section-3 rows, named lists, cleared list, 52 MT (51-60 d) and the reworded 80x80 sentence match live DB under the updated rules",
+ "at": "2026-11-30T10:13:55+00:00"
+}

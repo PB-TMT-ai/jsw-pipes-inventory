@@ -1,0 +1,132 @@
+named list 57
+
+== Summary
+Hyderabad {'stock': 643.391, 'b0': 423.224, 'b1': 74.244, 'b2': 27.752, 'b3': 118.113, 'unk': 0.058, 'o30': 220.109} as sent 232.9 inv 24.025 (10%) still 208.9 o60 145.9
+NPMD {'stock': 639.967, 'b0': 108.435, 'b1': 414.95, 'b2': 116.582, 'b3': 0.0, 'unk': 0.0, 'o30': 531.532} as sent 478.9 inv 38.726 (8%) still 440.2 o60 116.6
+Tapi {'stock': 326.982, 'b0': 62.347, 'b1': 209.848, 'b2': 40.787, 'b3': 0.0, 'unk': 14.0, 'o30': 250.635} as sent 394.7 inv 173.106 (44%) still 221.6 o60 40.8
+Lepakshi {'stock': 452.837, 'b0': 294.852, 'b1': 96.415, 'b2': 61.571, 'b3': 0.0, 'unk': 0.0, 'o30': 157.986} as sent 171.3 inv 14.08 (8%) still 157.2 o60 61.6
+Total {'stock': 2063.177, 'b0': 888.858, 'b1': 795.457, 'b2': 246.692, 'b3': 118.113, 'unk': 14.058, 'o30': 1160.262, 'inv': 249.937} pct 20
+
+== sold per named SKU
+('hyderabad', '100x50', '4') RHS 100x50 x 4 asSent 7.2 i23 0 sold 0 o30now 7.23
+('hyderabad', '20', '1.6') CHS 20 NB x 1.6 asSent 11.8 i23 0 sold 0 o30now 11.839
+('hyderabad', '20', '2') CHS 20 NB x 2 asSent 7.4 i23 0 sold 0 o30now 7.389
+('hyderabad', '32', '2.5') CHS 32 NB x 2.5 asSent 10.6 i23 0 sold 0 o30now 10.578
+('hyderabad', '38x38', '2.2') SHS 38x38 x 2.2 asSent 6.9 i23 0 sold 0 o30now 6.943
+('hyderabad', '40', '2') CHS 40 NB x 2 asSent 12.6 i23 2.0 sold 2.0 o30now 10.638
+('hyderabad', '40x20', '2.8') RHS 40x20 x 2.8 asSent 7.0 i23 0 sold 0 o30now 6.99
+('hyderabad', '50', '2') CHS 50 NB x 2 asSent 27.3 i23 5.05 sold 5.05 o30now 22.275
+('hyderabad', '50x50', '1.6') SHS 50x50 x 1.6 asSent 7.2 i23 7.2 sold 7.2 o30now 0.039
+('hyderabad', '60x40', '2.5') RHS 60x40 x 2.5 asSent 7.7 i23 0 sold 0 o30now 7.717
+('hyderabad', '60x40', '2.8') RHS 60x40 x 2.8 asSent 7.5 i23 0 sold 0 o30now 7.501
+('hyderabad', '65', '2.5') CHS 65 NB x 2.5 asSent 9.1 i23 0 sold 0 o30now 9.126
+('hyderabad', '75x25', '2.8') RHS 75x25 x 2.8 asSent 10.5 i23 0 sold 0 o30now 10.526
+('hyderabad', '80', '1.6') CHS 80 NB x 1.6 asSent 15.1 i23 0 sold 0 o30now 15.096
+('hyderabad', '80', '2') CHS 80 NB x 2 asSent 17.1 i23 0 sold 0 o30now 17.065
+('hyderabad', '80', '2.5') CHS 80 NB x 2.5 asSent 27.9 i23 2.975 sold 2.975 o30now 24.886
+('hyderabad', '80x40', '2') RHS 80x40 x 2 asSent 7.0 i23 6.8 sold 6.8 o30now 0.217
+('lepakshi', '122x61', '2.5') RHS 122x61 x 2.5 asSent 25.0 i23 0 sold 0 o30now 25.01
+('lepakshi', '122x61', '4') RHS 122x61 x 4 asSent 31.6 i23 0 sold 0 o30now 31.588
+('lepakshi', '150x150', '3') SHS 150x150 x 3 asSent 19.0 i23 10.6 sold 10.6 o30now 8.357
+('lepakshi', '40x40', '2') SHS 40x40 x 2 asSent 6.8 i23 0 sold 0 o30now 6.754
+('lepakshi', '40x40', '2.5') SHS 40x40 x 2.5 asSent 6.5 i23 0 sold 0 o30now 6.512
+('lepakshi', '50x25', '2.2') RHS 50x25 x 2.2 asSent 5.9 i23 0 sold 0 o30now 0
+('lepakshi', '72x72', '5') SHS 72x72 x 5 asSent 35.7 i23 3.48 sold 3.48 o30now 32.253
+('lepakshi', '96x48', '2.5') RHS 96x48 x 2.5 asSent 10.4 i23 0 sold 0 o30now 10.444
+('lepakshi', '96x48', '5') RHS 96x48 x 5 asSent 16.0 i23 0 sold 0 o30now 15.954
+('npmd', '50x50', '1.6') SHS 50x50 x 1.6 asSent 36.4 i23 6.615 sold 6.615 o30now 39.187
+('npmd', '50x50', '2.5') SHS 50x50 x 2.5 asSent 52.4 i23 0 sold 0 o30now 67.272
+('npmd', '60x40', '1.6') RHS 60x40 x 1.6 asSent 90.2 i23 6.512 sold 6.512 o30now 83.724
+('npmd', '60x40', '2') RHS 60x40 x 2 asSent 35.2 i23 0 sold 0 o30now 35.198
+('npmd', '60x40', '2.5') RHS 60x40 x 2.5 asSent 41.8 i23 0 sold 0 o30now 41.764
+('npmd', '60x40', '3') RHS 60x40 x 3 asSent 17.4 i23 0 sold 0 o30now 17.373
+('npmd', '72x72', '2') SHS 72x72 x 2 asSent 8.4 i23 6.558 sold 6.558 o30now 1.833
+('npmd', '72x72', '2.5') SHS 72x72 x 2.5 asSent 25.1 i23 9.775 sold 9.775 o30now 15.286
+('npmd', '80x40', '1.6') RHS 80x40 x 1.6 asSent 39.6 i23 3.89 sold 3.89 o30now 35.749
+('npmd', '80x40', '2') RHS 80x40 x 2 asSent 71.1 i23 0 sold 0 o30now 85.806
+('npmd', '80x40', '3') RHS 80x40 x 3 asSent 10.6 i23 0 sold 0 o30now 10.617
+('npmd', '96x48', '1.6') RHS 96x48 x 1.6 asSent 8.3 i23 0 sold 0 o30now 8.271
+('npmd', '96x48', '2') RHS 96x48 x 2 asSent 33.5 i23 5.376 sold 5.376 o30now 28.127
+('npmd', '96x48', '3') RHS 96x48 x 3 asSent 7.7 i23 0 sold 0 o30now 7.656
+('tapi', '122x61', '2') RHS 122x61 x 2 asSent 12.0 i23 6.061 sold 6.061 o30now 5.939
+('tapi', '122x61', '2.5') RHS 122x61 x 2.5 asSent 9.0 i23 6.207 sold 6.207 o30now 2.793
+('tapi', '122x61', '3') RHS 122x61 x 3 asSent 9.7 i23 5.561 sold 5.561 o30now 30.439
+('tapi', '150x150', '2.5') SHS 150x150 x 2.5 asSent 50.0 i23 12.957 sold 12.957 o30now 37.043
+('tapi', '150x150', '3') SHS 150x150 x 3 asSent 29.0 i23 25.256 sold 25.256 o30now 3.744
+('tapi', '150x150', '5') SHS 150x150 x 5 asSent 19.0 i23 16.431 sold 16.431 o30now 2.569
+('tapi', '50x50', '2') SHS 50x50 x 2 asSent 6.0 i23 6.155 sold 6.0 o30now 0
+('tapi', '72x72', '2') SHS 72x72 x 2 asSent 26.0 i23 3.238 sold 3.238 o30now 22.762
+('tapi', '72x72', '2.5') SHS 72x72 x 2.5 asSent 25.0 i23 6.056 sold 6.056 o30now 18.944
+('tapi', '72x72', '4') SHS 72x72 x 4 asSent 8.0 i23 6.492 sold 6.492 o30now 1.508
+('tapi', '80x40', '2') RHS 80x40 x 2 asSent 10.0 i23 6.435 sold 6.435 o30now 3.565
+('tapi', '80x40', '2.5') RHS 80x40 x 2.5 asSent 8.0 i23 3.864 sold 3.864 o30now 4.136
+('tapi', '80x40', '4') RHS 80x40 x 4 asSent 43.0 i23 5.82 sold 5.82 o30now 37.18
+('tapi', '80x40', '5') RHS 80x40 x 5 asSent 38.0 i23 2.362 sold 2.362 o30now 35.638
+('tapi', '96x48', '2') RHS 96x48 x 2 asSent 42.0 i23 18.139 sold 18.139 o30now 23.861
+('tapi', '96x48', '2.5') RHS 96x48 x 2.5 asSent 39.0 i23 33.227 sold 33.227 o30now 5.773
+('tapi', '96x48', '3') RHS 96x48 x 3 asSent 9.0 i23 9.443 sold 9.0 o30now 0
+
+Tapi invoiced since 23-Nov 364.69
+Tapi 51-60d stock 52.199
+
+== Section 3
+PRIORITY 1
+Hyderabad | CHS 80 NB x 2.5 | 24.9 | 4.4 | 0.0 | 20.4 | 146 | 3.0
+Hyderabad | CHS 50 NB x 2 | 22.3 | 0.0 | 0.0 | 22.3 | 160 | 5.0
+Hyderabad | CHS 80 NB x 2 | 17.1 | 0.0 | 0.0 | 17.1 | 146 | 0.0
+Hyderabad | CHS 80 NB x 1.6 | 15.1 | 0.0 | 0.0 | 15.1 | 145 | 0.0
+Hyderabad | CHS 20 NB x 1.6 | 11.8 | 9.6 | 0.0 | 2.3 | 131 | 0.0
+Hyderabad | CHS 32 NB x 2.5 | 10.6 | 4.3 | 0.0 | 6.3 | 143 | 0.0
+Hyderabad | RHS 75x25 x 2.8 | 10.5 | 0.0 | 0.0 | 10.5 | 221 | 0.0
+Hyderabad | CHS 65 NB x 2.5 | 9.1 | 0.0 | 0.0 | 9.1 | 155 | 0.0
+Hyderabad | SHS 38x38 x 2.2 | 6.9 | 0.0 | 0.0 | 6.9 | 243 | 0.0
+Hyderabad | + 3 smaller | 9.4 | 1.3 | 0.0 | 8.1 | 168 | new | ['CHS 20 NB x 2.8=1.530', 'CHS 25 NB x 1.6=4.788', 'CHS 50 NB x 2.5=3.069']
+PRIORITY 2
+Hyderabad | CHS 40 NB x 2 | 10.6 | 0.0 | 10.6 | 0.0 | 70 | 2.0
+Hyderabad | RHS 60x40 x 2.5 | 7.7 | 0.0 | 7.7 | 0.0 | 80 | 0.0
+Hyderabad | + 3 smaller | 9.4 | 0.0 | 9.4 | 0.0 | 77 | new | ['CHS 15 NB x 2.5=3.151', 'SHS 38x38 x 2.8=3.130', 'CHS 65 NB x 2=3.116']
+NPMD | RHS 80x40 x 2 | 85.8 | 49.6 | 36.2 | 0.0 | 76 | 0.0
+NPMD | SHS 50x50 x 2.5 | 67.3 | 14.9 | 52.4 | 0.0 | 62 | 0.0
+NPMD | RHS 60x40 x 3 | 17.4 | 0.0 | 17.4 | 0.0 | 84 | 0.0
+NPMD | RHS 80x40 x 3 | 10.6 | 0.0 | 10.6 | 0.0 | 78 | 0.0
+Tapi | SHS 150x150 x 2.5 | 37.0 | 0.0 | 37.0 | 0.0 | 62 | 13.0
+Tapi | + 1 smaller | 3.7 | 0.0 | 3.7 | 0.0 | 61 | 25.3 | ['SHS 150x150 x 3=3.744']
+Lepakshi | SHS 72x72 x 5 | 32.3 | 0.0 | 32.3 | 0.0 | 68 | 3.5
+Lepakshi | RHS 96x48 x 5 | 16.0 | 0.0 | 16.0 | 0.0 | 62 | 0.0
+Lepakshi | RHS 96x48 x 2.5 | 10.4 | 0.0 | 10.4 | 0.0 | 65 | 0.0
+Lepakshi | + 1 smaller | 4.9 | 1.9 | 2.9 | 0.0 | 61 | new | ['RHS 96x48 x 3=4.870']
+PRIORITY 3
+Hyderabad | SHS 38x38 x 2.5 | 9.9 | 9.9 | 0.0 | 0.0 | 34 | new
+Hyderabad | RHS 60x40 x 2.8 | 7.5 | 7.5 | 0.0 | 0.0 | 49 | 0.0
+Hyderabad | CHS 20 NB x 2 | 7.4 | 7.4 | 0.0 | 0.0 | 49 | 0.0
+Hyderabad | RHS 100x50 x 4 | 7.2 | 7.2 | 0.0 | 0.0 | 45 | 0.0
+Hyderabad | RHS 40x20 x 2.8 | 7.0 | 7.0 | 0.0 | 0.0 | 47 | 0.0
+Hyderabad | RHS 80x40 x 2.5 | 5.6 | 5.6 | 0.0 | 0.0 | 34 | new
+Hyderabad | + 9 smaller | 10.1 | 10.1 | 0.0 | 0.0 | 54 | 14.0 | ['CHS 20 NB x 2.5=0.150', 'CHS 20 NB x 3=2.454', 'CHS 32 NB x 2=2.770', 'SHS 38x38 x 2=0.005', 'CHS 50 NB x 3.2=1.584', 'SHS 50x50 x 1.6=0.039', 'SHS 50x50 x 2=0.832', 'RHS 80x40 x 2=0.217', 'RHS 80x40 x 3=2.070']
+NPMD | RHS 60x40 x 1.6 | 83.7 | 83.7 | 0.0 | 0.0 | 51 | 6.5
+NPMD | RHS 80x40 x 2.5 | 52.4 | 52.4 | 0.0 | 0.0 | 36 | new
+NPMD | RHS 60x40 x 2.5 | 41.8 | 41.8 | 0.0 | 0.0 | 56 | 0.0
+NPMD | SHS 50x50 x 1.6 | 39.2 | 39.2 | 0.0 | 0.0 | 57 | 6.6
+NPMD | RHS 80x40 x 1.6 | 35.7 | 35.7 | 0.0 | 0.0 | 38 | 3.9
+NPMD | RHS 60x40 x 2 | 35.2 | 35.2 | 0.0 | 0.0 | 54 | 0.0
+NPMD | RHS 96x48 x 2 | 28.1 | 28.1 | 0.0 | 0.0 | 47 | 5.4
+NPMD | SHS 72x72 x 2.5 | 15.3 | 15.3 | 0.0 | 0.0 | 42 | 9.8
+NPMD | RHS 96x48 x 1.6 | 8.3 | 8.3 | 0.0 | 0.0 | 45 | 0.0
+NPMD | RHS 96x48 x 3 | 7.7 | 7.7 | 0.0 | 0.0 | 47 | 0.0
+NPMD | + 2 smaller | 3.1 | 3.1 | 0.0 | 0.0 | 59 | 6.6 | ['SHS 50x50 x 1.2=1.298', 'SHS 72x72 x 2=1.833']
+Tapi | RHS 80x40 x 4 | 37.2 | 37.2 | 0.0 | 0.0 | 50 | 5.8
+Tapi | RHS 80x40 x 5 | 35.6 | 35.6 | 0.0 | 0.0 | 51 | 2.4
+Tapi | RHS 122x61 x 3 | 30.4 | 30.4 | 0.0 | 0.0 | 51 | 5.6
+Tapi | RHS 96x48 x 2 | 23.9 | 23.9 | 0.0 | 0.0 | 42 | 18.1
+Tapi | SHS 72x72 x 2 | 22.8 | 22.8 | 0.0 | 0.0 | 39 | 3.2
+Tapi | SHS 72x72 x 2.5 | 18.9 | 18.9 | 0.0 | 0.0 | 40 | 6.1
+Tapi | RHS 145x82 x 3 | 8.0 | 8.0 | 0.0 | 0.0 | 32 | new
+Tapi | RHS 122x61 x 2 | 5.9 | 5.9 | 0.0 | 0.0 | 52 | 6.1
+Tapi | RHS 96x48 x 2.5 | 5.8 | 5.8 | 0.0 | 0.0 | 45 | 33.2
+Tapi | + 9 smaller | 21.3 | 21.3 | 0.0 | 0.0 | 60 | 39.4 | ['RHS 122x61 x 2.5=2.793', 'SHS 150x150 x 5=2.569', 'RHS 60x40 x 2=0.342', 'RHS 60x40 x 4=2.000', 'SHS 60x60 x 4=1.399', 'SHS 60x60 x 5=3.000', 'SHS 72x72 x 4=1.508', 'RHS 80x40 x 2=3.565', 'RHS 80x40 x 2.5=4.136']
+Lepakshi | RHS 122x61 x 4 | 31.6 | 31.6 | 0.0 | 0.0 | 55 | 0.0
+Lepakshi | RHS 122x61 x 2.5 | 25.0 | 25.0 | 0.0 | 0.0 | 57 | 0.0
+Lepakshi | SHS 150x150 x 3 | 8.4 | 8.4 | 0.0 | 0.0 | 38 | 10.6
+Lepakshi | SHS 40x40 x 2 | 6.8 | 6.8 | 0.0 | 0.0 | 51 | 0.0
+Lepakshi | SHS 40x40 x 2.5 | 6.5 | 6.5 | 0.0 | 0.0 | 51 | 0.0
+Lepakshi | + 6 smaller | 16.2 | 16.2 | 0.0 | 0.0 | 55 | new | ['SHS 100x100 x 2=0.951', 'RHS 122x61 x 2=2.392', 'SHS 150x150 x 4=4.555', 'SHS 150x150 x 5=4.151', 'SHS 25x25 x 2=0.521', 'RHS 50x25 x 3=3.674']

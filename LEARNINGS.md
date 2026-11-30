@@ -1050,3 +1050,12 @@ the live site at 04:02 and 04:13 — which empties Dispatch the same way.
   cell is its head's column and the pill hugs the cell's right edge — red before the fix (75 px off), green after.
 - **Prevention.** Content aligns with its head (DESIGN.md §7). Check a grid at the owner's screen width, not only 1366.
 
+
+## 30-Nov-2026 — Ageing on a count: "Oldest" counted batches with ~0 MT left
+- **What.** `scripts/sku-ageing-actual.sql` took Oldest as the max age of a batch with `smt > 0`. When the stock
+  equals the newest batch exactly, rounding leaves ~1e-10 MT on the next-older batch, so RHS 100x50 x 1.6 read 55 days
+  instead of 2 (and two more SKUs); the FIFO layers tab listed those empty batches. The data-verifier caught it.
+- **Fix.** Count a batch as filled only above 0.0005 MT (1 kg), for Oldest and for the layer list. Same threshold in
+  the mail: every remainder above 1 kg is listed or grouped, and "cleared" means nothing aged left.
+- **Prevention.** Compare a FIFO remainder against a tolerance, never against 0. Roll-forward step added the same day:
+  with no new statement, counted plants = last statement + production − invoices dated from the count date.
