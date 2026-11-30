@@ -1,8 +1,8 @@
 {
  "file": "reports/Order-Status-Mail-2026-11-30.html",
- "sha256": "68121eda1ad3c14be24759a5590b9b54695ed87e9e765dcb063ceaf8efb03339",
+ "sha256": "1d3c5beddba009484253c8bd0e297e42c6ba4f47641bff2f12781f689d0735f9",
  "verdict": "PASS",
  "by": "data-verifier",
- "summary": "Rebuilt mail: all 119 cells recomputed from live DB (no rows after 07:07 UTC 30 Nov); FTL under P19n = Lepakshi 1 (SST 24.225 MT), All 1; 0 discrepancies",
- "at": "2026-11-30T11:47:44+00:00"
+ "summary": "Rebuilt mail with M12 FTL dispatch table: main 119 cells unchanged and match; 9 FTL-table rows (Lepakshi-1 SST, 7 lines, 24.2 MT, 1 truck) match P19n/P20 allocation; data unchanged since 07:07 UTC",
+ "at": "2026-11-30T11:52:21+00:00"
 }
