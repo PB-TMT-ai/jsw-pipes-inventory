@@ -95,6 +95,7 @@ Rows: Nippon, Lepakshi, **South**, NPMD, Tapi, **West**, **All plants**. Column 
 | M9 | **% of BE** = Invoiced MTD ÷ BE Initial, whole %. **Gap to BE** = max(0, BE Initial − Invoiced MTD). | Nippon 48%, gap 519 |
 | M10 | Days of inventory, Ageing | P7, P8. Colour (user's sample, 30 Nov), applied to the **whole-day figure as printed**: green 7–44, amber 45–60, red under 7 or over 60; 90+ red when ≥ 0.5. | NPMD 91 red; Nippon 45 amber |
 | M11 | **South / West** rows | Plain sums of their plants (by plant master `serves`); days of inventory re-derived as Σ inventory ÷ (Σ 30-day sales ÷ 30). | South 1,167 MT, 46 days |
+| M12 | **FTL dispatch table** (user, 30 Nov 2026: "give table for ftl dispatch") | Under the notes: one row per truck × SKU × order no. (P20's rows, order type dropped since P19n loads Non-confirmed only), MT to 1 decimal, a **Truck total** row per truck and an **All plants** row whose truck count equals the FTL column. Rows are rounded separately, so they can miss the truck total by 0.1. No truck → the line "No full truck can be loaded today." | Lepakshi-1, SST STEEL CORPORATION, 7 rows, 24.2 MT; 1 truck. |
 
 ## Display
 - MT to 1 decimal, days as whole numbers, `en-IN` grouping. One row per plant, All plants bold.

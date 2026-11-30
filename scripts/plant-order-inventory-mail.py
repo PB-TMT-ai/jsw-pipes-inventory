@@ -248,6 +248,30 @@ if a.table_only:
     for g in s['regions']:
         body2 += ''.join(row2(r) for r in rows if r['plantId'] in g['plantIds']) + row2(g, SUB, True)
     plant_table = f'<table cellpadding="0" cellspacing="0" style="border-collapse:collapse;margin:6px 0 10px 0;">{head2}{body2}{row2(t, ALL, True)}</table>'
+    # FTL dispatch table (user, 30 Nov 2026): the trucks the FTL column counts, size by size (rule P20).
+    ftl_rows, n_trucks, ftl_mt = '', 0, 0.0
+    for r in rows:
+        nm = short_name(r)
+        for d in s['extra'][r['plantId']]['ftl']['byDist']:
+            for tk in range(1, d['trucks'] + 1):
+                agg = {}
+                for l in d['lines']:
+                    if l['truck'] != tk: continue
+                    k = (l['section'], l['size'], l['thickness'], l['orderId'], l['date'][:10])
+                    agg[k] = agg.get(k, 0) + l['mt']
+                n_trucks += 1; tot = sum(agg.values()); ftl_mt += tot
+                for (sec, size, thk, oid, dt), v in agg.items():
+                    ftl_rows += '<tr>' + c2(nm, left=True) + c2(f'{nm}-{tk}', left=True) + c2(d['name'], left=True) \
+                        + c2(f'{sec} {size} × {thk:g}' if thk is not None else size, left=True) + c2(oid, left=True) \
+                        + c2(datetime.date.fromisoformat(dt).strftime('%d %b %y'), left=True) + c2(f'{v:,.1f}') + '</tr>'
+                ftl_rows += '<tr>' + c2('', SUB) + c2(f'{nm}-{tk}', SUB, True, left=True) + c2('Truck total', SUB, True, left=True) \
+                    + c2('', SUB) * 3 + c2(f'{tot:,.1f}', SUB, True) + '</tr>'
+    ftl_head = '<tr>' + ''.join(h2(x) for x in ['Plant', 'Truck', 'Distributor', 'SKU', 'Order no.', 'Order date', 'MT']) + '</tr>'
+    ftl_all = '<tr>' + c2('All plants', ALL, True, left=True) + c2(f'{n_trucks} truck' + ('s' if n_trucks != 1 else ''), ALL, True, left=True) \
+        + c2('', ALL) * 4 + c2(f'{ftl_mt:,.1f}', ALL, True) + '</tr>'
+    ftl_table = (p('<b>FTL dispatch – full 25 MT trucks from finished stock against non-confirmed orders (MT)</b>', size=14, margin='16px 0 4px 0')
+                 + (f'<table cellpadding="0" cellspacing="0" style="border-collapse:collapse;margin:6px 0 10px 0;">{ftl_head}{ftl_rows}{ftl_all}</table>'
+                    if n_trucks else p('No full truck can be loaded today.', size=13)))
     to = ', '.join(f'@{n.strip()}' for n in (a.to or '').split(',') if n.strip())
     tnotes = [
         f'Data: {a.data_to}. All figures in MT except trucks, days and %.',
@@ -274,6 +298,7 @@ if a.table_only:
 {p("Following report for your action:")}
 {plant_table}
 {"".join(p(esc(x), size=12, margin="0 0 3px 0") for x in tnotes)}
+{ftl_table}
 {p("Regards,<br>[Your name]", margin="18px 0 0 0")}
 </div></body></html>
 """
