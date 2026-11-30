@@ -241,7 +241,8 @@ for (const p of ordered) {
   const lines = []
   filterByPlant(orders.filter(o => !o.deleted), p.id).filter(o => !isDeliveredStatus(o.orderStatus)).forEach(o => {
     const id = resolveDistributorIdentity(o)
-    const base = { key: keyOf(String(o.mmId || '').trim()), dist: id.key, name: id.name, date: String(o.orderDate || '9999-12-31') }
+    const base = { key: keyOf(String(o.mmId || '').trim()), dist: id.key, name: id.name, date: String(o.orderDate || '9999-12-31'),
+      orderId: String(o.orderId || '').trim() }
     const c = liveConfirmed(o, shipped), n = num(o.nonConfirmed)
     if (c > 0.0005) lines.push({ ...base, tier: 0, qty: c })
     if (n > 0.0005) lines.push({ ...base, tier: 1, qty: n })
@@ -254,9 +255,26 @@ for (const p of ordered) {
     const take = Math.min(l.qty, stock[l.key] || 0)
     if (take <= 0) return
     stock[l.key] -= take
-    const d = (load[l.dist] = load[l.dist] || { name: l.name, mt: 0 }); d.mt += take
+    const d = (load[l.dist] = load[l.dist] || { name: l.name, mt: 0, lines: [] }); d.mt += take
+    d.lines.push({ key: l.key, tier: l.tier, date: l.date, orderId: l.orderId, mt: take })
   })
-  const byDist = Object.entries(load).map(([k, v]) => ({ key: k, name: v.name, mt: v.mt, trucks: ftlTrucks(v.mt) }))
+  // P20: the lines fill trucks in allocation order (Confirmed first, oldest first), 25 MT each, the
+  // last line split at the boundary; what is left after the distributor's full trucks is 'left over'.
+  const loadTrucks = (lines, trucks) => {
+    const out = []; let n = 1, room = TRUCK
+    for (const l of lines) {
+      let mt = l.mt
+      while (mt > 1e-9) {
+        const truck = n <= trucks ? n : null
+        const take = truck ? Math.min(mt, room) : mt
+        out.push({ ...l, truck, mt: take }); mt -= take
+        if (truck && (room -= take) <= 1e-9) { n++; room = TRUCK }
+      }
+    }
+    return out
+  }
+  const byDist = Object.entries(load).map(([k, v]) => ({ key: k, name: v.name, mt: v.mt, trucks: ftlTrucks(v.mt),
+    lines: loadTrucks(v.lines, ftlTrucks(v.mt)).map(l => ({ ...l, ...labelOf(l.key) })) }))
     .sort((a, b) => b.mt - a.mt)
   ftl[p.id] = { trucks: byDist.reduce((t, d) => t + d.trucks, 0), loadMt: byDist.reduce((t, d) => t + d.mt, 0),
     ftlMt: byDist.reduce((t, d) => t + Math.min(d.mt, d.trucks * TRUCK), 0), byDist }

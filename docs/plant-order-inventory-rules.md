@@ -66,6 +66,12 @@ Opening · Days of inventory · Ageing 0–30 / 31–60 / 61–90 / 90+. **BE is
 Excel). Under the table: the data cut-off line (P10) and the notes (definitions, P4, P9, near-full trucks ≥ 15 MT).
 Built by `scripts/plant-order-inventory-mail.py --table-only`.
 
+## FTL truck SKU sheet (user, 30 Nov 2026: "give sheet for skus in ftl")
+
+| # | Rule | Real example (data to 29 Nov, orders to 30 Nov 2026) |
+|---|---|---|
+| P20 | Workbook `FTL-Truck-SKUs-<date>.xlsx`, one row per **truck × SKU (size key, P11) × order no. × order type**, a **Truck total** row under each truck, an **All plants** row. Only distributors with at least one FTL truck (P19). Each distributor's stock-backed lines, **in P19's allocation order** (Confirmed first, then Non-confirmed, oldest order date first, ties by distributor code), fill truck 1 to 25 MT, then truck 2, …; a line that crosses 25 MT is split at the boundary. A distributor's last truck may carry 24–25 MT (P19's 24 MT = full). Lines beyond the distributor's full trucks are **left over** and named per distributor in a note, not listed. Truck count and Σ truck MT equal the mail's FTL column and P19's `min(load, trucks × 25)`. Trucks are numbered per plant (`Nippon-1`, `Nippon-2`). | 5 trucks, 124.2 MT. Lepakshi-2 = SST STEEL CORPORATION 24.2 MT, all Non-confirmed. Left over: Nippon SHIVAM PRIME 16.1 MT. |
+
 ## Order status mail (user, 30 Nov 2026) — replaces the 6 Nov one-table layout
 Built by `scripts/plant-order-inventory.mjs --be <plant>=<MT>,…` then `scripts/plant-order-inventory-mail.py --table-only --to "<names>"`.
 Rows: Nippon, Lepakshi, **South**, NPMD, Tapi, **West**, **All plants**. Column groups, in order:
