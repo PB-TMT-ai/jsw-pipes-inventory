@@ -1050,3 +1050,11 @@ the live site at 04:02 and 04:13 — which empties Dispatch the same way.
   cell is its head's column and the pill hugs the cell's right edge — red before the fix (75 px off), green after.
 - **Prevention.** Content aligns with its head (DESIGN.md §7). Check a grid at the owner's screen width, not only 1366.
 
+
+## 01-Dec-2026 — Daily scripts netted Confirmed without `invoiced_qty`, under-reporting it 5.2 T
+- **What.** `scripts/daily-splits.mjs` and `scripts/servable-orders.mjs` fetched orders without `invoiced_qty`, so
+  `liveConfirmed` (ADR-0014) read the ERP's invoiced as 0 and netted invoices the ERP had already counted. 30-Nov:
+  Confirmed 127.1 vs the app's 132.4 across 3 `Delivery in progress` lines; Pending 1182.9 vs SQL 1188.2.
+- **Fix.** Added `invoiced_qty` to both scripts' order column lists. All four cuts now tie to the SQL headline.
+- **Prevention.** A helper that reads a field needs that field fetched — `--in` fixtures carry every column, so the
+  tests cannot see a missing one. When a script's Σ disagrees with SQL, diff per line before trusting either.
