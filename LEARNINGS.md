@@ -1050,3 +1050,12 @@ the live site at 04:02 and 04:13 — which empties Dispatch the same way.
   cell is its head's column and the pill hugs the cell's right edge — red before the fix (75 px off), green after.
 - **Prevention.** Content aligns with its head (DESIGN.md §7). Check a grid at the owner's screen width, not only 1366.
 
+
+## 02-Dec-2026 — daily-splits: Confirmed short by 5.2 T because `invoiced_qty` was not fetched
+- **What.** `scripts/daily-splits.mjs` fetched orders without `invoiced_qty`. `liveConfirmed` (ADR-0014) nets Zoho
+  tonnage *above* `invoicedQty`, so with it missing every matched invoice was netted in full: the region and servable
+  blocks read Confirmed 68.1 T against the app's 73.3 T (South 29.1 vs 34.4). The plant block was right, and the
+  region tie-out passed because it compared against a figure built from the same short rows.
+- **Fix.** Added `invoiced_qty` to `ORDER_COLS`. All three blocks now read 73.3 T, equal to `salesKpis` on full rows.
+- **Prevention.** A script that hand-picks columns must fetch every field the helpers it calls read. Cross-check the
+  script's Confirmed against `salesKpis` on `select=*` rows when a total looks off.
