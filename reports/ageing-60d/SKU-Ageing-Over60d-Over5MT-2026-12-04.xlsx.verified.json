@@ -1,0 +1,8 @@
+{
+ "file": "reports/ageing-60d/SKU-Ageing-Over60d-Over5MT-2026-12-04.xlsx",
+ "sha256": "d8a7dad615a8ed38c0586b0714d7fa9ec312980691cf648d00f6b4a80dcf160a",
+ "verdict": "PASS",
+ "by": "data-verifier",
+ "summary": "20 lines (plant x size, aged >60d >5 MT) recomputed from live DB via independent FIFO SQL: all 60 cells match (inventory, aged MT, remark % / oldest age / date); set complete (next line Tapi SHS 150x150 3.0 at 4.80 MT); no blank plants; data current to 2026-12-04 07:10 UTC; checked file sha256 d8a7dad6",
+ "at": "2026-12-04T12:45:41+00:00"
+}
