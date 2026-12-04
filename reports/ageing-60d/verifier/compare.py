@@ -1,7 +1,12 @@
 import json, sys, openpyxl
 f, exp = sys.argv[1], json.load(open(sys.argv[2]))
 ws = openpyxl.load_workbook(f)["Aged over 60d, over 5 MT"]
-rows = [r for r in ws.iter_rows(min_row=4, values_only=True) if r[0] and r[0] != "Total"]
+rows, last = [], [None]*15
+for r in ws.iter_rows(min_row=4, max_row=ws.max_row, values_only=True):
+    if r[0] == "Total" or not any(c is not None for c in r[3:]): continue
+    r = [c if c is not None or i > 2 else last[i] for i, c in enumerate(r)]  # fill merged plant/section/size down
+    last = r; rows.append(r)
+print("title:", ws["A1"].value)
 name = {"hyderabad": "Hyderabad", "npmd": "NPMD", "lepakshi": "Lepakshi", "tapi": "Tapi"}
 def key(r):
     t = f"{float(r[3]):.2f}"
