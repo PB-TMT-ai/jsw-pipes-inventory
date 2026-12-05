@@ -1050,3 +1050,12 @@ the live site at 04:02 and 04:13 — which empties Dispatch the same way.
   cell is its head's column and the pill hugs the cell's right edge — red before the fix (75 px off), green after.
 - **Prevention.** Content aligns with its head (DESIGN.md §7). Check a grid at the owner's screen width, not only 1366.
 
+
+## 05-Dec-2026 — Daily splits under-counted Confirmed: `invoiced_qty` was never fetched
+- **What.** `scripts/daily-splits.mjs` fetched orders without `invoiced_qty`. `liveConfirmed` (ADR-0014) then read it as 0
+  and netted the WHOLE matched invoice off each line instead of only the part the ERP had not yet recorded. Confirmed
+  came out 38.15 T against the app's 45.28 T; the region, plant and servable cuts each tied to their own wrong number,
+  so the script's own checks stayed green. Caught by checking the script against an independent SQL recompute.
+- **Fix.** Added `invoiced_qty` to `ORDER_COLS`. All three cuts now read Confirmed 45.3 T / Pending 1180.8 T.
+- **Prevention.** A helper that reads a field needs that field in every partial `select=`. The pb-mtd-report SQL for
+  Confirmed (raw stored column, 69.3 T) also predates ADR-0014 — compare against the netted figure, not that one.
