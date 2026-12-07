@@ -89,3 +89,23 @@ which this report uses (*). The date itself is not yet corrected.
 | 43 | 26JM2992116369 | 3 × 1250 | 23.840 | 18.0 | 4 Nov | **Unpaid** | 19 Nov | — | **Not inwarded** | 15 d | — | — |
 | 44 | 26JM2992116392 | 3 × 1250 | 20.770 | 15.7 | 4 Nov | **Unpaid** | 19 Nov | — | **Not inwarded** | 15 d | — | — |
 | 45 | 26JM2992118445 | 3 × 1250 | 27.340 | 20.6 | 4 Nov | **Unpaid** | 23 Nov | — | **Not inwarded** | 19 d | — | — |
+
+## Update — 4 Dec receipt not yet in the app (from the user, 7 Dec)
+
+The plant reports **492 T / 18 coils received 4 Dec**, not yet entered in the app:
+2.5 mm 82 T (3) · 3 mm 80 T (3) · 4 mm 191 T (7) · 5 mm 82 T (3) · 6 mm 55 T (2).
+Tagged against the 31 "Not inwarded" invoices above by thickness, coil count and total weight (491.495 MT tagged).
+
+| Thk | Told | Tagged rows (#) | Tagged MT | How sure |
+|---|---|---|---|---|
+| 2.5 | 82 T (3) | 10, 15, 17 | 82.840 | **Certain** — only 3 were pending |
+| 3 | 80 T (3) | 3, 31, 34 | 80.480 | Provisional — 3 combinations fit |
+| 4 | 191 T (7) | 6, 12, 14, 16, 21, 27, 29 | 191.300 | Provisional — many fit; row 25 (21.46 MT) is ruled out |
+| 5 | 82 T (3) | 2, 11, 13 | 82.045 | Provisional — 4 combinations fit |
+| 6 | 55 T (2) | 24, 26 | 54.830 | Provisional — 3 combinations fit |
+
+Provisional = among weight-fitting combinations, the oldest invoices were picked. The coil tag / ODN on each
+delivery note settles it. For these 18: received 4 Dec, order → received **30 d**, invoice → received 16–18 d.
+
+**Still not received after 4 Dec: 13 coils, 338.895 MT, ₹2.56 Cr** — rows 22, 25, 28, 35, 36, 38, 39, 40, 41, 42,
+43, 44, 45 (all invoiced 18–23 Nov). Which 3 mm / 4 mm / 5 mm / 6 mm coils these are moves with the provisional tags.
