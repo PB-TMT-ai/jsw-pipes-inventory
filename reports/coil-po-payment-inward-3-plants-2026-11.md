@@ -14,7 +14,7 @@ Supplier for all three: JSW Vijayanagar (via JSW One Distribution). Prepared 7 D
 |---|---|---|---|---|---|---|---|---|
 | Hyderabad (Nippon) | 34 | 647.570 | 5.05 | 34 | — | — | ₹4.94 Cr | ₹0.11 Cr |
 | Tapi | 45 | 1,211.270 | 9.14 | 14 | 18 (491.495 MT) | **13 (338.895 MT, ₹2.56 Cr)** | ₹7.15 Cr | ₹1.99 Cr |
-| Lepakshi | 18 | 498.780 | 3.78 | 18 | — | — | Credit invoices (30 d) | — |
+| Lepakshi | 18 | 498.780 | 3.78 | 18 | — | — | Credit invoices (45 d) | ₹3.78 Cr due 29 Dec–3 Jan |
 | **Total** | **97** | **2,357.620** | **17.97** | **66** | **18** | **13** | | |
 
 Days (median, min–max):
@@ -31,7 +31,7 @@ Days (median, min–max):
 |---|---|---|
 | Hyderabad (Nippon) | earlier balance / 5 Nov / 12 Nov / 20 Nov | ₹0.04 / 1.50 / 1.80 / 1.60 Cr = ₹4.94 Cr |
 | Tapi | 16 Nov / 21 Nov / 23 Nov / 4 Dec | ₹2.00 / 3.50 / 0.15 / 1.50 Cr = ₹7.15 Cr |
-| Lepakshi | — | Credit invoices, 30 days |
+| Lepakshi | — | Credit invoices, 45 days (due 29 Dec–3 Jan) |
 
 ## How it was built — read before relying on it
 
@@ -145,22 +145,22 @@ Days (median, min–max):
 | 77 | Tapi | 26JM2992116369 | 3 × 1250 | 23.840 | 18.0 | 4 Nov | **Unpaid** | 19 Nov | — | **Not received** | 15 d | — | — |
 | 78 | Tapi | 26JM2992116392 | 3 × 1250 | 20.770 | 15.7 | 4 Nov | **Unpaid** | 19 Nov | — | **Not received** | 15 d | — | — |
 | 79 | Tapi | 26JM2992118445 | 3 × 1250 | 27.340 | 20.6 | 4 Nov | **Unpaid** | 23 Nov | — | **Not received** | 19 d | — | — |
-| 80 | Lepakshi | 26JM2992113310 | 3 × 1500 | 31.390 | 23.8 | 3 Nov | Credit (30 d) | 14 Nov | 15 Nov | In app: LEP-1126-63 | 11 d | 1 d | 12 d |
-| 81 | Lepakshi | 26JM2992113982 | 5 × 1500 | 29.105 | 22.0 | 3 Nov | Credit (30 d) | 16 Nov | 16 Nov | In app: LEP-1126-64 | 13 d | 0 d | 13 d |
-| 82 | Lepakshi | 26JM2992113983 | 5 × 1500 | 29.095 | 22.0 | 3 Nov | Credit (30 d) | 16 Nov | 16 Nov | In app: LEP-1126-65 | 13 d | 0 d | 13 d |
-| 83 | Lepakshi | 26JM2992114365 | 5 × 1500 | 28.970 | 21.9 | 3 Nov | Credit (30 d) | 16 Nov | 17 Nov | In app: LEP-1126-66 | 13 d | 1 d | 14 d |
-| 84 | Lepakshi | 26JM2992114535 | 3 × 1500 | 27.250 | 20.6 | 3 Nov | Credit (30 d) | 17 Nov | 19 Nov | In app: LEP-1126-76 | 14 d | 2 d | 16 d |
-| 85 | Lepakshi | 26JM2992114536 | 3 × 1500 | 27.275 | 20.7 | 3 Nov | Credit (30 d) | 17 Nov | 17 Nov | In app: LEP-1126-67 | 14 d | 0 d | 14 d |
-| 86 | Lepakshi | 26JM2992114589 | 3 × 1500 | 27.540 | 20.9 | 3 Nov | Credit (30 d) | 17 Nov | 17 Nov | In app: LEP-1126-68 | 14 d | 0 d | 14 d |
-| 87 | Lepakshi | 26JM2992115137 | 2.5 × 1250 | 27.440 | 20.8 | 3 Nov | Credit (30 d) | 18 Nov | 18 Nov | In app: LEP-1126-70 | 15 d | 0 d | 15 d |
-| 88 | Lepakshi | 26JM2992115138 | 2.5 × 1250 | 27.450 | 20.8 | 3 Nov | Credit (30 d) | 18 Nov | 18 Nov | In app: LEP-1126-69 | 15 d | 0 d | 15 d |
-| 89 | Lepakshi | 26JM2992115155 | 2.5 × 1250 | 27.415 | 20.8 | 3 Nov | Credit (30 d) | 18 Nov | 19 Nov | In app: LEP-1126-75 | 15 d | 1 d | 16 d |
-| 90 | Lepakshi | 26JM2992115323 | 3 × 1500 | 27.345 | 20.7 | 3 Nov | Credit (30 d) | 18 Nov | 19 Nov | In app: LEP-1126-72 | 15 d | 1 d | 16 d |
-| 91 | Lepakshi | 26JM2992115332 | 3 × 1500 | 26.575 | 20.1 | 3 Nov | Credit (30 d) | 18 Nov | 19 Nov | In app: LEP-1126-71 | 15 d | 1 d | 16 d |
-| 92 | Lepakshi | 26JM2992115333 | 3 × 1500 | 27.325 | 20.7 | 3 Nov | Credit (30 d) | 18 Nov | 19 Nov | In app: LEP-1126-73 | 15 d | 1 d | 16 d |
-| 93 | Lepakshi | 26JM2992115360 | 2.5 × 1250 | 27.325 | 20.7 | 3 Nov | Credit (30 d) | 18 Nov | 19 Nov | In app: LEP-1126-74 | 15 d | 1 d | 16 d |
-| 94 | Lepakshi | 26JM2992115800 | 4 × 1500 | 26.840 | 20.3 | 3 Nov | Credit (30 d) | 19 Nov | 19 Nov | In app: LEP-1126-78 | 16 d | 0 d | 16 d |
-| 95 | Lepakshi | 26JM2992115801 | 4 × 1500 | 26.700 | 20.2 | 3 Nov | Credit (30 d) | 19 Nov | 19 Nov | In app: LEP-1126-77 | 16 d | 0 d | 16 d |
-| 96 | Lepakshi | 26JM2992116397 | 5 × 1500 | 27.045 | 20.5 | 3 Nov | Credit (30 d) | 19 Nov | 20 Nov | In app: LEP-1126-79 | 16 d | 1 d | 17 d |
-| 97 | Lepakshi | 26JM2992116398 | 3 × 1500 | 26.695 | 20.2 | 3 Nov | Credit (30 d) | 19 Nov | 20 Nov | In app: LEP-1126-80 | 16 d | 1 d | 17 d |
+| 80 | Lepakshi | 26JM2992113310 | 3 × 1500 | 31.390 | 23.8 | 3 Nov | Credit (45 d) | 14 Nov | 15 Nov | In app: LEP-1126-63 | 11 d | 1 d | 12 d |
+| 81 | Lepakshi | 26JM2992113982 | 5 × 1500 | 29.105 | 22.0 | 3 Nov | Credit (45 d) | 16 Nov | 16 Nov | In app: LEP-1126-64 | 13 d | 0 d | 13 d |
+| 82 | Lepakshi | 26JM2992113983 | 5 × 1500 | 29.095 | 22.0 | 3 Nov | Credit (45 d) | 16 Nov | 16 Nov | In app: LEP-1126-65 | 13 d | 0 d | 13 d |
+| 83 | Lepakshi | 26JM2992114365 | 5 × 1500 | 28.970 | 21.9 | 3 Nov | Credit (45 d) | 16 Nov | 17 Nov | In app: LEP-1126-66 | 13 d | 1 d | 14 d |
+| 84 | Lepakshi | 26JM2992114535 | 3 × 1500 | 27.250 | 20.6 | 3 Nov | Credit (45 d) | 17 Nov | 19 Nov | In app: LEP-1126-76 | 14 d | 2 d | 16 d |
+| 85 | Lepakshi | 26JM2992114536 | 3 × 1500 | 27.275 | 20.7 | 3 Nov | Credit (45 d) | 17 Nov | 17 Nov | In app: LEP-1126-67 | 14 d | 0 d | 14 d |
+| 86 | Lepakshi | 26JM2992114589 | 3 × 1500 | 27.540 | 20.9 | 3 Nov | Credit (45 d) | 17 Nov | 17 Nov | In app: LEP-1126-68 | 14 d | 0 d | 14 d |
+| 87 | Lepakshi | 26JM2992115137 | 2.5 × 1250 | 27.440 | 20.8 | 3 Nov | Credit (45 d) | 18 Nov | 18 Nov | In app: LEP-1126-70 | 15 d | 0 d | 15 d |
+| 88 | Lepakshi | 26JM2992115138 | 2.5 × 1250 | 27.450 | 20.8 | 3 Nov | Credit (45 d) | 18 Nov | 18 Nov | In app: LEP-1126-69 | 15 d | 0 d | 15 d |
+| 89 | Lepakshi | 26JM2992115155 | 2.5 × 1250 | 27.415 | 20.8 | 3 Nov | Credit (45 d) | 18 Nov | 19 Nov | In app: LEP-1126-75 | 15 d | 1 d | 16 d |
+| 90 | Lepakshi | 26JM2992115323 | 3 × 1500 | 27.345 | 20.7 | 3 Nov | Credit (45 d) | 18 Nov | 19 Nov | In app: LEP-1126-72 | 15 d | 1 d | 16 d |
+| 91 | Lepakshi | 26JM2992115332 | 3 × 1500 | 26.575 | 20.1 | 3 Nov | Credit (45 d) | 18 Nov | 19 Nov | In app: LEP-1126-71 | 15 d | 1 d | 16 d |
+| 92 | Lepakshi | 26JM2992115333 | 3 × 1500 | 27.325 | 20.7 | 3 Nov | Credit (45 d) | 18 Nov | 19 Nov | In app: LEP-1126-73 | 15 d | 1 d | 16 d |
+| 93 | Lepakshi | 26JM2992115360 | 2.5 × 1250 | 27.325 | 20.7 | 3 Nov | Credit (45 d) | 18 Nov | 19 Nov | In app: LEP-1126-74 | 15 d | 1 d | 16 d |
+| 94 | Lepakshi | 26JM2992115800 | 4 × 1500 | 26.840 | 20.3 | 3 Nov | Credit (45 d) | 19 Nov | 19 Nov | In app: LEP-1126-78 | 16 d | 0 d | 16 d |
+| 95 | Lepakshi | 26JM2992115801 | 4 × 1500 | 26.700 | 20.2 | 3 Nov | Credit (45 d) | 19 Nov | 19 Nov | In app: LEP-1126-77 | 16 d | 0 d | 16 d |
+| 96 | Lepakshi | 26JM2992116397 | 5 × 1500 | 27.045 | 20.5 | 3 Nov | Credit (45 d) | 19 Nov | 20 Nov | In app: LEP-1126-79 | 16 d | 1 d | 17 d |
+| 97 | Lepakshi | 26JM2992116398 | 3 × 1500 | 26.695 | 20.2 | 3 Nov | Credit (45 d) | 19 Nov | 20 Nov | In app: LEP-1126-80 | 16 d | 1 d | 17 d |
 | | **Total** | | | **2,357.620** | **1,796.6** | | | | | | | | |
