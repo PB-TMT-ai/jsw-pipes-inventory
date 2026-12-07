@@ -13,24 +13,24 @@ Supplier for all three: JSW Vijayanagar (via JSW One Distribution). Prepared 7 D
 | Plant | Invoiced | MT | ₹ Cr | Received, in app | Received 4 Dec, not in app | Not received | Paid | Due |
 |---|---|---|---|---|---|---|---|---|
 | Hyderabad (Nippon) | 34 | 647.570 | 5.05 | 34 | — | — | ₹4.94 Cr | ₹0.11 Cr |
-| Tapi | 45 | 1,211.270 | 9.14 | 14 | 18 (491.495 MT) | **13 (338.895 MT, ₹2.56 Cr)** | ₹7.15 Cr | ₹1.99 Cr |
+| Tapi | 45 | 1,211.270 | 9.14 | 14 | 18 (491.495 MT) | **13 (338.895 MT, ₹2.56 Cr)** | ₹7.50 Cr (incl. ₹0.50 Cr opening ledger balance) | ₹1.64 Cr (ledger: ₹1.63 Cr) |
 | Lepakshi | 18 | 498.780 | 3.78 | 18 | — | — | Credit invoices (45 d) | ₹3.78 Cr due 29 Dec–3 Jan |
 | **Total** | **97** | **2,357.620** | **17.97** | **66** | **18** | **13** | | |
 
-Days (median, min–max):
+Days (weighted average by MT, min–max):
 
 | Plant | Order → invoice | Invoice → received | Order → received |
 |---|---|---|---|
-| Hyderabad (Nippon) | 8 (7–20) | 5 (5–14) | 13 (13–32) |
-| Tapi | 14 (12–19) | 16 (9–18) | 30 (22–30) |
-| Lepakshi | 15 (11–16) | 1 (0–2) | 16 (12–17) |
+| Hyderabad (Nippon) | 11.1 (7–20) | 6.5 (5–14) | 17.6 (13–32) |
+| Tapi | 13.3 (12–19) | 14.3 (9–18) — excludes 13 coils not received | 27.1 (22–30) |
+| Lepakshi | 14.4 (11–16) | 0.6 (0–2) | 15.1 (12–17) |
 
 ## Payments
 
 | Plant | Paid on | Amount |
 |---|---|---|
 | Hyderabad (Nippon) | earlier balance / 5 Nov / 12 Nov / 20 Nov | ₹0.04 / 1.50 / 1.80 / 1.60 Cr = ₹4.94 Cr |
-| Tapi | 16 Nov / 21 Nov / 23 Nov / 4 Dec | ₹2.00 / 3.50 / 0.15 / 1.50 Cr = ₹7.15 Cr |
+| Tapi | opening ledger balance / 16 Nov / 21 Nov / 4 Dec | ₹0.50 / 2.00 / 3.50 / 1.50 Cr = ₹7.50 Cr. The ₹0.15 Cr paid 23 Nov was for TAP-1126-143 (different source) and is excluded |
 | Lepakshi | — | Credit invoices, 45 days (due 29 Dec–3 Jan) |
 
 ## How it was built — read before relying on it
@@ -100,19 +100,19 @@ Days (median, min–max):
 | 32 | Hyderabad (Nippon) | 26VJ2900424713 | 2 × 1050 | 19.310 | 14.6 | 3 Nov | 20 Nov | 23 Nov | 5 Dec | In app: HYD-1226-423 | 20 d | 12 d | 32 d |
 | 33 | Hyderabad (Nippon) | 26VJ2900424737 | 3 × 1050 | 19.155 | 14.5 | 3 Nov | 20 Nov | 23 Nov | 28 Nov | In app: HYD-1126-417 | 20 d | 5 d | 25 d |
 | 34 | Hyderabad (Nippon) | 26VJ2900424759 | 2 × 1050 | 19.220 | 14.6 | 3 Nov | 20 Nov, **₹11.1 L due** | 23 Nov | 28 Nov | In app: HYD-1126-416 | 20 d | 5 d | 25 d |
-| 35 | Tapi | 26JM2992114147 | 4 × 1500 | 27.455 | 20.7 | 4 Nov | 16 Nov | 16 Nov | 28 Nov | In app: TAP-1126-153† | 12 d | 12 d | 24 d |
-| 36 | Tapi | 26JM2992114155 | 5 × 1500 | 27.300 | 20.6 | 4 Nov | 16 Nov | 16 Nov | 4 Dec | Recd, not in app (likely) | 12 d | 18 d | 30 d |
-| 37 | Tapi | 26JM2992114159 | 3 × 1500 | 27.365 | 20.6 | 4 Nov | 16 Nov | 16 Nov | 4 Dec | Recd, not in app (likely) | 12 d | 18 d | 30 d |
+| 35 | Tapi | 26JM2992114147 | 4 × 1500 | 27.455 | 20.7 | 4 Nov | Opening bal. | 16 Nov | 28 Nov | In app: TAP-1126-153† | 12 d | 12 d | 24 d |
+| 36 | Tapi | 26JM2992114155 | 5 × 1500 | 27.300 | 20.6 | 4 Nov | Opening bal. | 16 Nov | 4 Dec | Recd, not in app (likely) | 12 d | 18 d | 30 d |
+| 37 | Tapi | 26JM2992114159 | 3 × 1500 | 27.365 | 20.6 | 4 Nov | Opening bal. + 16 Nov | 16 Nov | 4 Dec | Recd, not in app (likely) | 12 d | 18 d | 30 d |
 | 38 | Tapi | 26JM2992114161 | 5 × 1500 | 27.340 | 20.6 | 4 Nov | 16 Nov | 16 Nov | 28 Nov | In app: TAP-1126-149 | 12 d | 12 d | 24 d |
 | 39 | Tapi | 26JM2992114163 | 4 × 1500 | 28.970 | 21.9 | 4 Nov | 16 Nov | 16 Nov | 28 Nov | In app: TAP-1026-151* | 12 d | 12 d | 24 d |
 | 40 | Tapi | 26JM2992114183 | 4 × 1500 | 27.450 | 20.7 | 4 Nov | 16 Nov | 16 Nov | 4 Dec | Recd, not in app (likely) | 12 d | 18 d | 30 d |
 | 41 | Tapi | 26JM2992114185 | 3 × 1500 | 27.330 | 20.6 | 4 Nov | 16 Nov | 16 Nov | 26 Nov | In app: TAP-1126-146 | 12 d | 10 d | 22 d |
 | 42 | Tapi | 26JM2992114212 | 4 × 1500 | 27.430 | 20.7 | 4 Nov | 16 Nov | 16 Nov | 28 Nov | In app: TAP-1126-150 | 12 d | 12 d | 24 d |
 | 43 | Tapi | 26JM2992114215 | 5 × 1500 | 27.400 | 20.7 | 4 Nov | 16 Nov | 16 Nov | 28 Nov | In app: TAP-1126-148 | 12 d | 12 d | 24 d |
-| 44 | Tapi | 26JM2992114218 | 2.5 × 1500 | 27.685 | 20.9 | 4 Nov | 16 Nov + 21 Nov | 16 Nov | 4 Dec | Recd, not in app (sure) | 12 d | 18 d | 30 d |
-| 45 | Tapi | 26JM2992114221 | 5 × 1500 | 27.370 | 20.6 | 4 Nov | 21 Nov | 16 Nov | 4 Dec | Recd, not in app (likely) | 12 d | 18 d | 30 d |
-| 46 | Tapi | 26JM2992114225 | 4 × 1500 | 27.340 | 20.6 | 4 Nov | 21 Nov | 16 Nov | 4 Dec | Recd, not in app (likely) | 12 d | 18 d | 30 d |
-| 47 | Tapi | 26JM2992114233 | 5 × 1500 | 27.375 | 20.6 | 4 Nov | 21 Nov | 16 Nov | 4 Dec | Recd, not in app (likely) | 12 d | 18 d | 30 d |
+| 44 | Tapi | 26JM2992114218 | 2.5 × 1500 | 27.685 | 20.9 | 4 Nov | 16 Nov | 16 Nov | 4 Dec | Recd, not in app (sure) | 12 d | 18 d | 30 d |
+| 45 | Tapi | 26JM2992114221 | 5 × 1500 | 27.370 | 20.6 | 4 Nov | 16 Nov | 16 Nov | 4 Dec | Recd, not in app (likely) | 12 d | 18 d | 30 d |
+| 46 | Tapi | 26JM2992114225 | 4 × 1500 | 27.340 | 20.6 | 4 Nov | 16 Nov | 16 Nov | 4 Dec | Recd, not in app (likely) | 12 d | 18 d | 30 d |
+| 47 | Tapi | 26JM2992114233 | 5 × 1500 | 27.375 | 20.6 | 4 Nov | 16 Nov + 21 Nov | 16 Nov | 4 Dec | Recd, not in app (likely) | 12 d | 18 d | 30 d |
 | 48 | Tapi | 26JM2992114241 | 4 × 1500 | 27.405 | 20.7 | 4 Nov | 21 Nov | 16 Nov | 4 Dec | Recd, not in app (likely) | 12 d | 18 d | 30 d |
 | 49 | Tapi | 26JM2992114250 | 2.5 × 1500 | 27.405 | 20.7 | 4 Nov | 21 Nov | 16 Nov | 4 Dec | Recd, not in app (sure) | 12 d | 18 d | 30 d |
 | 50 | Tapi | 26JM2992114256 | 4 × 1500 | 27.415 | 20.7 | 4 Nov | 21 Nov | 16 Nov | 4 Dec | Recd, not in app (likely) | 12 d | 18 d | 30 d |
@@ -126,17 +126,17 @@ Days (median, min–max):
 | 58 | Tapi | 26JM2992115453 | 6 × 1300 | 27.405 | 20.7 | 4 Nov | 21 Nov | 18 Nov | 4 Dec | Recd, not in app (likely) | 14 d | 16 d | 30 d |
 | 59 | Tapi | 26JM2992115456 | 4 × 1250 | 21.460 | 16.2 | 4 Nov | 21 Nov | 18 Nov | — | **Not received** | 14 d | — | — |
 | 60 | Tapi | 26JM2992115460 | 6 × 1300 | 27.425 | 20.7 | 4 Nov | 21 Nov | 18 Nov | 4 Dec | Recd, not in app (likely) | 14 d | 16 d | 30 d |
-| 61 | Tapi | 26JM2992115465 | 4 × 1500 | 26.785 | 20.2 | 4 Nov | 21 Nov + 23 Nov | 18 Nov | 4 Dec | Recd, not in app (likely) | 14 d | 16 d | 30 d |
-| 62 | Tapi | 26JM2992115466 | 6 × 1300 | 27.495 | 20.7 | 4 Nov | 23 Nov + 4 Dec | 18 Nov | — | **Not received** | 14 d | — | — |
-| 63 | Tapi | 26JM2992115474 | 4 × 1250 | 27.455 | 20.7 | 4 Nov | 4 Dec | 18 Nov | 4 Dec | Recd, not in app (likely) | 14 d | 16 d | 30 d |
-| 64 | Tapi | 26JM2992115475 | 6 × 1300 | 27.340 | 20.6 | 4 Nov | 4 Dec | 18 Nov | 28 Nov | In app: TAP-1126-154 | 14 d | 10 d | 24 d |
+| 61 | Tapi | 26JM2992115465 | 4 × 1500 | 26.785 | 20.2 | 4 Nov | 21 Nov | 18 Nov | 4 Dec | Recd, not in app (likely) | 14 d | 16 d | 30 d |
+| 62 | Tapi | 26JM2992115466 | 6 × 1300 | 27.495 | 20.7 | 4 Nov | 21 Nov | 18 Nov | — | **Not received** | 14 d | — | — |
+| 63 | Tapi | 26JM2992115474 | 4 × 1250 | 27.455 | 20.7 | 4 Nov | 21 Nov | 18 Nov | 4 Dec | Recd, not in app (likely) | 14 d | 16 d | 30 d |
+| 64 | Tapi | 26JM2992115475 | 6 × 1300 | 27.340 | 20.6 | 4 Nov | 21 Nov + 4 Dec | 18 Nov | 28 Nov | In app: TAP-1126-154 | 14 d | 10 d | 24 d |
 | 65 | Tapi | 26JM2992115479 | 3 × 1500 | 25.765 | 19.4 | 4 Nov | 4 Dec | 18 Nov | 4 Dec | Recd, not in app (likely) | 14 d | 16 d | 30 d |
 | 66 | Tapi | 26JM2992115483 | 5 × 1500 | 27.295 | 20.6 | 4 Nov | 4 Dec | 18 Nov | 28 Nov | In app: TAP-1126-152 | 14 d | 10 d | 24 d |
 | 67 | Tapi | 26JM2992115484 | 3 × 1500 | 25.795 | 19.5 | 4 Nov | 4 Dec | 18 Nov | 28 Nov | In app: TAP-1126-156 | 14 d | 10 d | 24 d |
 | 68 | Tapi | 26JM2992115487 | 3 × 1500 | 27.350 | 20.6 | 4 Nov | 4 Dec | 18 Nov | 4 Dec | Recd, not in app (likely) | 14 d | 16 d | 30 d |
-| 69 | Tapi | 26JM2992115488 | 4 × 1250 | 27.510 | 20.8 | 4 Nov | 4 Dec, **₹0.7 L due** | 18 Nov | — | **Not received** | 14 d | — | — |
-| 70 | Tapi | 26JM2992115500 | 3 × 1500 | 27.430 | 20.7 | 4 Nov | **Unpaid** | 18 Nov | — | **Not received** | 14 d | — | — |
-| 71 | Tapi | 26JM2992115506 | 4 × 1250 | 27.530 | 20.8 | 4 Nov | **Unpaid** | 18 Nov | 28 Nov | In app: TAP-1126-157 | 14 d | 10 d | 24 d |
+| 69 | Tapi | 26JM2992115488 | 4 × 1250 | 27.510 | 20.8 | 4 Nov | 4 Dec | 18 Nov | — | **Not received** | 14 d | — | — |
+| 70 | Tapi | 26JM2992115500 | 3 × 1500 | 27.430 | 20.7 | 4 Nov | 4 Dec | 18 Nov | — | **Not received** | 14 d | — | — |
+| 71 | Tapi | 26JM2992115506 | 4 × 1250 | 27.530 | 20.8 | 4 Nov | 4 Dec, **₹7.2 L due** | 18 Nov | 28 Nov | In app: TAP-1126-157 | 14 d | 10 d | 24 d |
 | 72 | Tapi | 26JM2992115518 | 3 × 1500 | 25.840 | 19.5 | 4 Nov | **Unpaid** | 18 Nov | — | **Not received** | 14 d | — | — |
 | 73 | Tapi | 26JM2992115519 | 4 × 1250 | 27.450 | 20.7 | 4 Nov | **Unpaid** | 18 Nov | — | **Not received** | 14 d | — | — |
 | 74 | Tapi | 26JM2992115521 | 3 × 1250 | 27.480 | 20.7 | 4 Nov | **Unpaid** | 18 Nov | — | **Not received** | 14 d | — | — |

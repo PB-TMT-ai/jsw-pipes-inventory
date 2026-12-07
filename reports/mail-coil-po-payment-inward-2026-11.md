@@ -29,9 +29,11 @@ that did arrive on 4 Dec are not yet entered in the app.
 **2. Tapi**
 
 - **Order:** PO SPI-2611041131-605, placed on 4 Nov. JSW invoiced 45 coils (1,211.3 MT, ₹9.14 Cr).
-- **Payments:** ₹2 Cr on 16 Nov (the day the first coils were invoiced), ₹3.5 Cr on 21 Nov, ₹15 lakh on 23 Nov and
-  ₹1.5 Cr on 4 Dec. That is ₹7.15 Cr in total, and **₹1.99 Cr is still due**. Tapi has paid for more steel than it
-  has received so far: the coils received are worth about ₹6.58 Cr, against ₹7.15 Cr paid.
+- **Payments:** ₹50 lakh was already in Tapi's ledger before this order. It then paid ₹2 Cr on 16 Nov (the day the
+  first coils were invoiced), ₹3.5 Cr on 21 Nov and ₹1.5 Cr on 4 Dec. That is ₹7.5 Cr against this order, and
+  **₹1.64 Cr is still due**, which ties to the ledger balance of ₹1.63 Cr. The ₹15 lakh paid on 23 Nov was for a coil
+  from a different source and is not part of this order. Tapi has paid for more steel than it has received so far:
+  the coils received are worth about ₹6.58 Cr, against ₹7.5 Cr paid.
 - **Order to invoice:** 12–19 days. Most coils were invoiced on 16–18 Nov.
 - **Invoice to delivery:** this is where Tapi falls behind.
   - 14 coils (381 MT) arrived on 26–28 Nov, 9–12 days after invoicing. They are in the app.
@@ -61,7 +63,7 @@ that did arrive on 4 Dec are not yet entered in the app.
 | Plant | Order → invoice | Invoice → delivery | Order → delivery | Payment position |
 |---|---|---|---|---|
 | Hyderabad | about 1 week (last lot ~3 weeks) | 5 days (6 coils took 12–14) | 13 days (last lot up to 32) | Paid ahead; ₹11 lakh due |
-| Tapi | about 2 weeks | 9–18 days; 13 coils not yet arrived | 22–30 days | ₹7.15 Cr paid; ₹1.99 Cr due |
+| Tapi | about 2 weeks | 9–18 days; 13 coils not yet arrived | 22–30 days | ₹7.5 Cr paid; ₹1.64 Cr due |
 | Lepakshi | about 2 weeks | same day to 2 days | 12–17 days | 45-day credit; ₹3.78 Cr due 29 Dec–3 Jan |
 
 ---
