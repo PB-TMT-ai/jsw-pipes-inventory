@@ -2,7 +2,7 @@
 
 File: `reports/Production-corrections-4-plants-2026-12-10.xlsx`. A slim version of
 `Production-register-vs-system-4-plants-2026-12-10.xlsx`: same inputs, same keys, same snapshot
-(2026-12-10 12:05 UTC), but only the rows an operator has to act on. The full file's rules
+(2026-12-10 12:38 UTC), but only the rows an operator has to act on. The full file's rules
 (`production-register-vs-system-rules-2026-12-10.md`, rules 0–4) define the register parse, the
 system side (non-deleted `productions` joined to `skus` on height×breadth or `nominal_bore`+NB and
 thickness), and the key plant × date × size × thickness. Register = actual.
