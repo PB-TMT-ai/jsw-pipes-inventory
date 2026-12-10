@@ -1,0 +1,8 @@
+{
+ "file": "reports/Production-register-vs-system-4-plants-2026-12-10.xlsx",
+ "sha256": "82d1db6d3c8825ae3d2029b3dc7dbdac2dc59af23e29dbb83f6cb85ed61736d9",
+ "verdict": "PASS",
+ "by": "data-verifier",
+ "summary": "930 rows x 4 plant tabs, 4 TOTAL rows and Summary recomputed from live Supabase + register.xlsx; all within 0.02 MT, pieces exact; Status/Action classes incl. 7 RE-DATE pairs match; no productions after 12:05 UTC snapshot",
+ "at": "2026-12-10T12:12:28+00:00"
+}
