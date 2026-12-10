@@ -1,0 +1,8 @@
+{
+ "file": "reports/Production-corrections-4-plants-2026-12-10.xlsx",
+ "sha256": "7966ae17b791658e20198604bc8c5c329d96872dcd5e52b80a8a2165d0d12ba6",
+ "verdict": "PASS",
+ "by": "data-verifier",
+ "summary": "Recomputed all 4 plant sheets (delete/add-correct/wrong-dates, note lines) and Summary from live productions+skus pulled 2026-12-10 12:39:24 UTC vs register.xlsx per rules 0-6; 0 discrepancies; live table unchanged since the 12:38 snapshot",
+ "at": "2026-12-10T12:41:29+00:00"
+}
