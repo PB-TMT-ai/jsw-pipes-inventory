@@ -41,3 +41,4 @@ test-results/
 playwright-report/
 .last-run.json
 .gstack/
+reports/verifier/

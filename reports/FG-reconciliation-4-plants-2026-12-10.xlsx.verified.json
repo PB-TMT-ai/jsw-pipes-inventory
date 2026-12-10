@@ -1,0 +1,8 @@
+{
+ "file": "reports/FG-reconciliation-4-plants-2026-12-10.xlsx",
+ "sha256": "e79e4c967108a24bc4e79ad308008b12cf48ea94c1e097f598b501668e3b9f8e",
+ "verdict": "PASS",
+ "by": "data-verifier",
+ "summary": "All 6 tabs recomputed from Supabase (productions, dispatch bundle_entries, skus) and the 5 input TSVs: 229 plant rows, 4 summary rows, 93 entry rows + totals match within 0.02 MT / exact pcs; floor totals tie; 3 worked examples confirmed; no rows created after the 11:49 UTC snapshot.",
+ "at": "2026-12-10T11:58:24+00:00"
+}
