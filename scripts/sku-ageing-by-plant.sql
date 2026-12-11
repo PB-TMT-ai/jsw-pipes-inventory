@@ -1,7 +1,7 @@
 -- ═══════════════════════════════════════════════════════════════════════════
 -- AGEING INVENTORY BY PLANT — Plant | Section | Size | Thickness | Current MT | > 60 d MT
 -- Rule S10 (docs/inventory-dashboard-rules.md): per plant and size key, invoices drain the
--- OLDEST production first (by weight, as skuAgeing in src/lib/calc.js); what survives is
+-- OLDEST production first (by weight = tubes × skus.weight_per_tube, rule S2; as skuAgeing in src/lib/calc.js); what survives is
 -- "current inventory", aged as_of − date_of_production; > 60 days means 61 or more.
 -- A size invoiced beyond its production at a plant has no surviving stock → not listed.
 -- ═══════════════════════════════════════════════════════════════════════════
@@ -9,12 +9,12 @@ with params as (select date '2026-12-11' as as_of),          -- ← as-of date
 sku_dim as (
   select distinct on (sku_code) sku_code, product_type as section,
          coalesce(nullif(nominal_bore,''), height||'x'||breadth) as size_part,
-         thickness::numeric as thk
+         thickness::numeric as thk, weight_per_tube::numeric as wpt
   from skus order by sku_code, created_at desc
 ),
 prod as (
   select p.plant, sd.section, sd.size_part, sd.thk, p.date_of_production as dt, p.id,
-         p.total_weight::numeric as mt
+         p.tube_count * sd.wpt / 1000 as mt   -- S2 / CLAUDE.md: master weightPerTube, never the stored total_weight
   from productions p join sku_dim sd on sd.sku_code = p.sku_code
   where not p.deleted
 ),
