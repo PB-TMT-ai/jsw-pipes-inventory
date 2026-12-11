@@ -1,0 +1,47 @@
+*JSW Pipes & Tubes — Daily Update*
+📅 11-Dec-2026
+
+*🚚 Invoiced*
+• Invoiced MTD: 468.6 T
+• Prev Month (same days): 323.3 T
+• Dispatch D-1: 24.7 T
+• Dispatch Today: 0 T
+
+*🗺️ Invoiced by Region*
+• South: 185.6 T
+• West: 283.0 T
+*Total: 468.6 T*
+
+*🏭 Production* _(MTD | D-1)_
+• Hyderabad: 187.5 T | 29.8 T
+• NPMD: 80.8 T | 0 T
+• Lepakshi: 163.6 T | 0 T
+• Tapi: 440.3 T | 14.5 T
+*Total MTD: 872.2 T* _(prev month same days 433.7 T)_
+
+*📦 Orders*
+• Total Orders: 482.3 T
+• Current Month: 385.0 T
+• Confirmed: 5.9 T
+• Servable – Unconfirmed: 0 T
+• Dispatchable from Inventory: 5.9 T
+_Servable – Unconfirmed = stock is on the floor, only the confirmation is awaited. Dispatchable from Inventory = Confirmed + Servable – Unconfirmed._
+
+*🗺️ Orders by Region* _(Servable – Unconfirmed | Dispatchable from Inventory)_
+• South: 0 T | 0 T
+• West: 0 T | 5.9 T
+*Total: 0 T | 5.9 T*
+
+*📦 Inventory* _(Finished Pipe | RM)_
+• Hyderabad: 784.7 T | 118.2 T
+• NPMD: 559.7 T | 187.0 T
+• Lepakshi: 561.8 T | 149.3 T
+• Tapi: 644.4 T | 520.1 T
+*Total: 2550.6 T | 974.7 T*
+
+*📝 Orders Logged*
+• Today: 0 T
+• D-1: 0 T
+• D-2: 51.0 T
+
+_Live data · generated 11-Dec-2026_
