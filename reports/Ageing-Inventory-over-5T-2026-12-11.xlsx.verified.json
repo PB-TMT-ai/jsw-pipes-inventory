@@ -1,0 +1,8 @@
+{
+ "file": "reports/Ageing-Inventory-over-5T-2026-12-11.xlsx",
+ "sha256": "db6d324727a38be9f0099fb6aa3585bca56e58772ab1f57d11f703616dd0ac1f",
+ "verdict": "PASS",
+ "by": "data-verifier",
+ "summary": "All 28 rows (>5 MT over 60 days, unrounded), 4 plant totals and Grand 824.1/551.9 match independent S1/S2/S10 recompute; row set exact, merges clean; data current to 05:37 UTC 11-Dec.",
+ "at": "2026-12-11T09:50:51+00:00"
+}
