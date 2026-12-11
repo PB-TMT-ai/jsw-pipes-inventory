@@ -41,3 +41,6 @@ test-results/
 playwright-report/
 .last-run.json
 .gstack/
+
+# data-verifier scratch (see .claude/agents/data-verifier.md)
+**/verifier/
