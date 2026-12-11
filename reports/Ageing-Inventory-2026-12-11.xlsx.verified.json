@@ -1,0 +1,8 @@
+{
+ "file": "reports/Ageing-Inventory-2026-12-11.xlsx",
+ "sha256": "73d2b4edd51bb611cfafab6eee521bfab7afd8a0b2a6126e18f273cb4206980c",
+ "verdict": "PASS",
+ "by": "data-verifier",
+ "summary": "All 63 rows, 4 plant totals and Grand total (970.1/612.1) match independent S1/S2/S10 FIFO recompute at master weight; row set and 4 exclusions exact; data current to 05:37 UTC 11-Dec.",
+ "at": "2026-12-11T09:48:30+00:00"
+}
