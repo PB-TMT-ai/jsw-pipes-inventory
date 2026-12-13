@@ -40,6 +40,10 @@ see §2d and §2e.
 These figures must reproduce the app's own KPIs (`src/lib/calc.js`, `src/lib/reports.js`):
 - **Confirmed / Non-confirmed** = `salesKpis()` — Σ `orders.confirmed` / `orders.non_confirmed`
   over non-deleted lines whose `order_status` is **not** `delivered` (`isDeliveredStatus`).
+  **Confirmed is netted** (`liveConfirmed`): tonnage already invoiced against the order line is
+  taken off it, so the §2 SQL `confirmed` (the stored bucket) overstates the app — 297.0 vs 146.7 T
+  on 13-Dec-2026. Read the headline Confirmed from `scripts/daily-splits.mjs`
+  (`plantSplit.totals.confirmed`), and use the SQL `non_confirmed` (no netting) as the tie.
 - **Invoiced MTD** = Σ `dispatches.bundle_entries[].weight` for the month through `D` (== `theoretical_weight`).
 - **Invoiced MTD (Previous Month)** = the **same day-of-month window** of the prior month
   (e.g. Jun 1..DAY), for a like-for-like pace comparison — **not** the full prior month.

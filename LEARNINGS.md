@@ -1050,3 +1050,9 @@ the live site at 04:02 and 04:13 — which empties Dispatch the same way.
   cell is its head's column and the pill hugs the cell's right edge — red before the fix (75 px off), green after.
 - **Prevention.** Content aligns with its head (DESIGN.md §7). Check a grid at the owner's screen width, not only 1366.
 
+
+## 13-Dec-2026 — pb-mtd-report's SQL `confirmed` is the un-netted bucket
+The skill's §2 SQL summed `orders.confirmed` (297.0 T) while the app and `daily-splits.mjs` read
+146.7 T: `liveConfirmed` nets invoiced tonnage off each line (see 13-Nov-2026). Check 6/8
+(`Σ pending == confirmed + non_confirmed`) can only pass against the script's own totals. The skill
+now says so; `non_confirmed` stays the SQL tie because it carries no netting.
