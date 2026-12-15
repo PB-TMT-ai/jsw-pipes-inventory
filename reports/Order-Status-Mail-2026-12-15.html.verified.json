@@ -1,0 +1,8 @@
+{
+ "file": "reports/Order-Status-Mail-2026-12-15.html",
+ "sha256": "a2cbce3e243da56af5be22e92158c116cd7a223c88e0d5362500c1e0622bc8b7",
+ "verdict": "PASS",
+ "by": "data-verifier",
+ "summary": "119 cells + 14 colours + FTL 0 / no-truck line recomputed from live DB (data to 14 Dec, as-of 15 Dec); 0 discrepancies; only post-build rows (Lepakshi coil LEP-1226-81 + 4 slit coils, 4.0 mm, dated 15 Dec) move no cell",
+ "at": "2026-12-15T09:20:50+00:00"
+}
