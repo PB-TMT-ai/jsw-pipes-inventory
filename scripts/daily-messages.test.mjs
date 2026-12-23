@@ -7,7 +7,9 @@
 // also the module-resolution guard for the scripts themselves: an extensionless import inside
 // either one fails here rather than at 8am.
 import { describe, it, expect, beforeAll, afterAll } from 'vitest'
-import { execFileSync } from 'node:child_process'
+import { execFile, execFileSync } from 'node:child_process'
+import { createServer } from 'node:http'
+import { promisify } from 'node:util'
 import { mkdtempSync, writeFileSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
@@ -240,5 +242,42 @@ describe('the workbook and the daily message cannot drift apart', () => {
     const s = splitAll(), w = workbook()
     expect(w.pipeline.totals.babyLeft).toBeCloseTo(44, 6)
     expect(s.plantPipeline.totals.babyLeft).toBeCloseTo(44, 6)
+  })
+})
+
+// Every test above feeds rows through `--in`, which never touches the select lists. This one serves
+// the same rows over HTTP and, like PostgREST, returns only the columns asked for.
+describe('scripts/daily-splits.mjs — the live fetch asks for every order column the figures read', () => {
+  it('prints the same splits fetched as it does from a full bundle', async () => {
+    const snake = (o) => Object.fromEntries(Object.entries(o).map(([k, v]) => [k.replace(/[A-Z]/g, c => `_${c.toLowerCase()}`), v]))
+    // o1's line is 30 T invoiced in both files, so nothing is netted off its Confirmed.
+    const book = {
+      orders: [
+        { ...orders[0], lineId: 'L1', confirmed: 5, nonConfirmed: 8, invoicedQty: 30 },
+        { ...orders[1], lineId: 'L2' },
+      ],
+      dispatches: [{ ...dispatches[0], bundleEntries: [{ ...dispatches[0].bundleEntries[0], orderLineId: 'L1', weight: 30 }] }],
+      productions: [{ ...productions[0], tubeCount: 3000 }], skus, coils, babyCoils,
+    }
+    const tables = { ...book, baby_coils: babyCoils }
+    const server = createServer((req, res) => {
+      const u = new URL(req.url, 'http://x')
+      const rows = tables[u.pathname.split('/').pop()]
+      if (!rows) { res.writeHead(404).end(); return }
+      const cols = u.searchParams.get('select').split(',')
+      res.end(JSON.stringify(rows.map(snake).map(r => Object.fromEntries(cols.map(c => [c, r[c] ?? null])))))
+    })
+    await new Promise(r => server.listen(0, '127.0.0.1', r))
+    try {
+      const { stdout } = await promisify(execFile)(process.execPath, [resolve('scripts/daily-splits.mjs'),
+        '--date', D, '--url', `http://127.0.0.1:${server.address().port}`, '--key', 'k'],
+      { env: { ...process.env, NODE_USE_ENV_PROXY: '' } })
+      const live = JSON.parse(stdout)
+      const full = JSON.parse(run('daily-splits.mjs', ['--date', D, '--in', fixture('full-book', book)]))
+      expect(live.servableSplit).toEqual(full.servableSplit)
+      expect(live.plantSplit).toEqual(full.plantSplit)
+      expect(live.servableSplit.totals.confirmed).toBeCloseTo(5, 6)
+      expect(live.servableSplit.totals.servableUnconfirmed).toBeCloseTo(8, 6)
+    } finally { server.close() }
   })
 })
